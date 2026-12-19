@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CivicConnect | Add Something Good</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">🏡</div>
+            <div>
+                <h2>CivicConnect</h2>
+                <span>Your community, connected.</span>
+            </div>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-item">🏠 <span>Home</span></a>
+            <a href="problem.html" class="nav-item">📝 <span>Report a Problem</span></a>
+            <a href="community.html" class="nav-item active">🌱 <span>Add Something Good</span></a>
+            <a href="map.html" class="nav-item">📍 <span>Digital Twin Map</span></a>
+            <a href="update.html" class="nav-item">🔔 <span>Updates</span></a>
+            <a href="saved.html" class="nav-item">❤️ <span>Saved</span></a>
+            <a href="profile.html" class="nav-item">👤 <span>Profile</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <span>💜</span>
+                <h4>Small actions, better neighbourhoods.</h4>
+                <p>Every contribution enriches your community.</p>
+            </div>
+            <a href="authority.html" class="nav-item">🛡️ <span>Authority Portal</span></a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">COMMUNITY CONTRIBUTIONS</p>
+                <h2>🌿 Add Something Good</h2>
+                <p class="subheading">Share parks, cafés, study spaces, and local gems in Pimpri-Chinchwad.</p>
+            </div>
+            <div class="topbar-right">
+                <a href="map.html" class="secondary-btn" style="text-decoration:none;">View on Digital Twin ↗</a>
+            </div>
+        </header>
+
+        <!-- Prototype Card: Top Upload + Live Spotlight Preview, Bottom Form -->
+        <section class="form-card" style="margin-bottom: 36px;">
+            <div class="spotlight-top-grid">
+                <!-- Left: Dashed Upload Box -->
+                <label class="upload-dropzone" for="placePhotoInput" id="placeDropzone">
+                    <input type="file" id="placePhotoInput" accept="image/*" hidden>
+                    <div id="placePhotoPreview">
+                        <span style="font-size: 1.6rem;">📷</span>
+                        <p>Upload Place Photo</p>
+                        <small>Click to choose an image (optional)</small>
+                    </div>
+                </label>
+
+                <!-- Right: Live Community Spotlight Preview -->
+                <div class="spotlight-preview-card">
+                    <span class="pill">✨ LIVE SPOTLIGHT PREVIEW</span>
+                    <h3>Community Spotlight</h3>
+                    <p><strong>Place:</strong> <span id="prevPlaceName">Green Park</span></p>
+                    <p><strong>Category:</strong> <span id="prevPlaceCategory">Parks and gardens</span></p>
+                    <p><strong>Location:</strong> <span id="prevPlaceLocation">Sant Tukaram Nagar, Pimpri</span></p>
+                    <p><strong>Hours:</strong> <span id="prevPlaceHours">6:00 AM - 9:00 PM</span></p>
+                    <p class="spotlight-note" id="prevPlaceDesc">Share useful places that make your locality better for everyone.</p>
+                </div>
+            </div>
+
+            <form id="communityPlaceForm">
+                <div class="form-row-two">
+                    <div class="form-group">
+                        <label for="placeName">Place Name</label>
+                        <input type="text" id="placeName" placeholder="Enter place name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="placeCategory">Category</label>
+                        <select id="placeCategory" required>
+                            <option value="Parks and gardens">Parks and gardens</option>
+                            <option value="Local shops">Local shops</option>
+                            <option value="Restaurants and cafés">Restaurants and cafés</option>
+                            <option value="Community centres">Community centres</option>
+                            <option value="Public facilities">Public facilities</option>
+                            <option value="Interesting neighbourhood locations">Interesting neighbourhood locations</option>
+                            <option value="Community events and activities">Community events and activities</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="placeDescription">Description</label>
+                    <textarea id="placeDescription" rows="3" placeholder="Describe this place and why neighbours will love it..." required></textarea>
+                </div>
+
+                <div class="form-row-two">
+                    <div class="form-group">
+                        <label for="placeLocation">Location</label>
+                        <input type="text" id="placeLocation" placeholder="e.g., Pimpri Colony" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="placeHours">Opening Hours</label>
+                        <input type="text" id="placeHours" placeholder="9:00 AM - 6:00 PM">
+                    </div>
+                </div>
+
+                <button type="submit" class="primary-btn">+ Add Place</button>
+            </form>
+        </section>
+
+        <!-- Shared Places Grid -->
+        <section class="reports-section">
+            <div class="section-heading">
+                <div>
+                    <h3>Neighbourhood places shared by citizens</h3>
+                    <p>Visible across Community Spotlight and the Digital Twin Map.</p>
+                </div>
+                <span class="live-label" id="placesTotalLabel">● 2 PLACES</span>
+            </div>
+
+            <div class="reports-grid" id="communityPlacesGrid"></div>
+        </section>
+
+        <footer>
+            Made with 💜 for better communities · CivicConnect
+        </footer>
+    </main>
+</div>
+
+<script src="data.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const nameInput = document.getElementById("placeName");
+    const catSelect = document.getElementById("placeCategory");
+    const descInput = document.getElementById("placeDescription");
+    const locInput = document.getElementById("placeLocation");
+    const hoursInput = document.getElementById("placeHours");
+    const photoInput = document.getElementById("placePhotoInput");
+    const photoPreview = document.getElementById("placePhotoPreview");
+    const grid = document.getElementById("communityPlacesGrid");
+    const totalLabel = document.getElementById("placesTotalLabel");
+
+    let uploadedPhoto = "";
+
+    // Live Spotlight Preview updates
+    nameInput.addEventListener("input", () => {
+        document.getElementById("prevPlaceName").textContent = nameInput.value.trim() || "Green Park";
+    });
+    catSelect.addEventListener("change", () => {
+        document.getElementById("prevPlaceCategory").textContent = catSelect.value;
+    });
+    locInput.addEventListener("input", () => {
+        document.getElementById("prevPlaceLocation").textContent = locInput.value.trim() || "Sant Tukaram Nagar, Pimpri";
+    });
+    hoursInput.addEventListener("input", () => {
+        document.getElementById("prevPlaceHours").textContent = hoursInput.value.trim() || "6:00 AM - 9:00 PM";
+    });
+    descInput.addEventListener("input", () => {
+        document.getElementById("prevPlaceDesc").textContent = descInput.value.trim() || "Share useful places that make your locality better for everyone.";
+    });
+
+    // Live Photo Upload Preview
+    photoInput.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+            uploadedPhoto = ev.target.result;
+            photoPreview.innerHTML = `<img src="${uploadedPhoto}" alt="Place preview" class="uploaded-place-img">`;
+        };
+        reader.readAsDataURL(file);
+    });
+
+    // Render all places from CivicStore
+    function renderPlaces() {
+        const places = CivicStore.getPlaces();
+        totalLabel.textContent = `● ${places.length} PLACES`;
+        grid.innerHTML = "";
+
+        places.forEach(place => {
+            const saved = CivicStore.isSaved(place.id);
+            const card = document.createElement("article");
+            card.className = "report-card";
+            card.innerHTML = `
+                <div class="report-image garbage-image">
+                    ${place.photo ? `<img src="${place.photo}" alt="${place.name}" style="width:100%;height:100%;object-fit:cover;">` : "🌳"}
+                </div>
+                <div class="report-info">
+                    <div class="report-top">
+                        <span class="category">${place.category}</span>
+                        <button class="save-chip ${saved ? "saved" : ""}" data-id="${place.id}">
+                            ${saved ? "❤️ Saved" : "🤍 Save"}
+                        </button>
+                    </div>
+                    <h4>${place.name}</h4>
+                    <p style="margin-bottom:8px;">${place.description}</p>
+                    <p>📍 ${place.location} · 🕒 ${place.hours}</p>
+                    <small>Shared by ${place.addedBy} on ${place.date}</small>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+
+        grid.querySelectorAll(".save-chip").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const nowSaved = CivicStore.toggleSaved(btn.dataset.id);
+                btn.classList.toggle("saved", nowSaved);
+                btn.textContent = nowSaved ? "❤️ Saved" : "🤍 Save";
+            });
+        });
+    }
+
+    renderPlaces();
+
+    // Form Submit
+    document.getElementById("communityPlaceForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        CivicStore.addPlace({
+            name: nameInput.value.trim(),
+            category: catSelect.value,
+            description: descInput.value.trim(),
+            location: locInput.value.trim(),
+            hours: hoursInput.value.trim(),
+            photo: uploadedPhoto
+        });
+
+        e.target.reset();
+        uploadedPhoto = "";
+        photoPreview.innerHTML = `
+            <span style="font-size: 1.6rem;">📷</span>
+            <p>Upload Place Photo</p>
+            <small>Click to choose an image (optional)</small>
+        `;
+        renderPlaces();
+        alert("🌿 Community place added! It is now live on the Digital Twin Map.");
+    });
+});
+</script>
+</body>
+</html>

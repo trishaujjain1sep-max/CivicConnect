@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CivicConnect | Sign In</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+
+<div class="auth-card">
+    <!-- Left Brand Panel -->
+    <div class="auth-brand-side">
+        <div>
+            <div class="auth-logo">
+                <div class="brand-icon">🏡</div>
+                <div>
+                    <h2>CivicConnect</h2>
+                    <span>Pimpri-Chinchwad Smart Civic Portal</span>
+                </div>
+            </div>
+
+            <span class="pill" style="background-color: var(--forest-light); color: var(--lime); margin-top: 28px;">
+                🌿 URBAN DIGITAL PLATFORM
+            </span>
+            <h1>Your Neighbourhood.<br>Your Voice.<br><span style="color: var(--lime);">Your Community.</span></h1>
+            <p class="auth-lead">
+                Report civic issues, monitor real-time resolution timelines, and explore Sant Tukaram Nagar & Pimpri Colony through the Digital Twin Map.
+            </p>
+        </div>
+
+        <ul class="auth-highlights">
+            <li>📍 Live Digital Twin neighbourhood mapping</li>
+            <li>🚧 Instant complaint tracking with unique IDs</li>
+            <li>🌱 Citizen-driven community spotlight</li>
+        </ul>
+    </div>
+
+    <!-- Right Form Panel -->
+    <div class="auth-form-side">
+        <div class="role-tabs" role="tablist">
+            <button type="button" class="role-tab active" data-role="citizen">👤 Citizen</button>
+            <button type="button" class="role-tab" data-role="authority">🛡️ Authority / Admin</button>
+        </div>
+
+        <div class="auth-heading">
+            <h2 id="authTitle">Welcome back</h2>
+            <p id="authSubtitle">Sign in to report issues and track your neighbourhood updates.</p>
+        </div>
+
+        <form id="authForm">
+            <div id="registerFields" style="display: none;">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" placeholder="e.g., Trisha Kulkarni">
+                </div>
+
+                <div class="form-group">
+                    <label for="neighbourhood">Neighbourhood / Ward</label>
+                    <select id="neighbourhood">
+                        <option value="Sant Tukaram Nagar">Sant Tukaram Nagar</option>
+                        <option value="Pimpri Colony">Pimpri Colony</option>
+                        <option value="Pimpri Market">Pimpri Market</option>
+                        <option value="Nigdi Pradhikaran">Nigdi Pradhikaran</option>
+                        <option value="Akurdi">Akurdi</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="authEmail" id="emailLabel">Email Address</label>
+                <input type="email" id="authEmail" placeholder="trisha@example.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="authPassword">Password</label>
+                <div class="password-wrap">
+                    <input type="password" id="authPassword" placeholder="Enter your password" required minlength="4">
+                    <button type="button" class="toggle-pass" id="togglePass" aria-label="Show password">👁️</button>
+                </div>
+            </div>
+
+            <p class="auth-error" id="authError"></p>
+
+            <button type="submit" class="primary-btn auth-submit-btn" id="authSubmitBtn">Sign In as Citizen →</button>
+        </form>
+
+        <p class="auth-switch" id="authSwitchRow">
+            New to CivicConnect? <a href="#" id="toggleModeLink">Create a citizen account</a>
+        </p>
+
+        <div class="demo-box">
+            <span>Quick Demo Access:</span>
+            <div class="demo-btns">
+                <button type="button" class="demo-chip" id="demoCitizenBtn">👤 Demo Citizen (Trisha)</button>
+                <button type="button" class="demo-chip" id="demoAdminBtn">🛡️ Demo Authority</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="data.js"></script>
+<script src="login.js"></script>
+</body>
+</html>

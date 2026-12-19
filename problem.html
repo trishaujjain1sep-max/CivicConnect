@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<head>
+    <title>CivicConnect | Report an Issue</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">🏡</div>
+            <div>
+                <h2>CivicConnect</h2>
+                <span>Your community, connected.</span>
+            </div>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-item">🏠 <span>Home</span></a>
+            <a href="map.html" class="nav-item">📍 <span>Digital Twin</span></a>
+            <a href="problem.html" class="nav-item active">📝 <span>Report an Issue</span></a>
+            <a href="community.html" class="nav-item">🌱 <span>Add Something Good</span></a>
+            <a href="update.html" class="nav-item">🔔 <span>Updates</span></a>
+            <a href="#" class="nav-item">❤️ <span>Saved</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <span>💜</span>
+                <h4>Small actions, better neighbourhoods.</h4>
+                <p>Every report makes a difference.</p>
+            </div>
+            <a href="#" class="nav-item">⚙️ <span>Settings</span></a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">CIVIC REPORTING</p>
+                <h2>🚧 Report a Civic Issue</h2>
+                <p class="subheading">Help your local authorities spot and fix neighbourhood problems faster.</p>
+            </div>
+            <div class="topbar-right">
+                <a href="index.html" class="secondary-btn" style="text-decoration:none;">← Back to Home</a>
+            </div>
+        </header>
+
+        <section class="page-two-col">
+            <!-- Left: Report Form -->
+            <div class="form-card">
+                <form id="issueReportForm">
+                    <div class="form-group">
+                        <label for="issueCategory">Issue Category</label>
+                        <select id="issueCategory" required>
+                            <option value="Pothole">Pothole</option>
+                            <option value="Road Damage">Road Damage</option>
+                            <option value="Broken Streetlight">Broken Streetlight</option>
+                            <option value="Garbage Overflow">Garbage Overflow</option>
+                            <option value="Water Leakage">Water Leakage</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="issueLocation">Location</label>
+                        <input type="text" id="issueLocation" placeholder="Enter issue location (e.g., Sant Tukaram Nagar)" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="issueDescription">Description</label>
+                        <textarea id="issueDescription" rows="5" placeholder="Describe the issue..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="issuePhoto">Upload Photo</label>
+                        <input type="file" id="issuePhoto" accept="image/*">
+                    </div>
+
+                    <button type="submit" class="primary-btn">Submit Report</button>
+                </form>
+            </div>
+
+            <!-- Right: Map & Photo Preview -->
+            <div class="preview-stack">
+                <div class="preview-card">
+                    <h4>📍 Selected Location</h4>
+                    <div class="map-preview-box" id="mapPreviewBox">
+                        <span>Map Preview</span>
+                    </div>
+                </div>
+
+                <div class="preview-card">
+                    <h4>📷 Photo Preview</h4>
+                    <div class="photo-preview-box" id="photoPreviewBox">
+                        <span>Image will appear here</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            Made with 💜 for better communities · CivicConnect
+        </footer>
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

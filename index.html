@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="style.css">
+        <title>CivicConnect | Home</title>
+    </head>
+    <body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">🏡</div>
+            <div>
+                <h2>CivicConnect</h2>
+                <span>Your community, connected.</span>
+            </div>
+        </div>
+
+        <nav class="nav-menu">
+    <a href="index.html" class="nav-item active">🏠 <span>Home</span></a>
+    <a href="map.html" class="nav-item">📍 <span>Digital Twin</span></a>
+    <a href="problem.html" class="nav-item">📝 <span>Report an Issue</span></a>
+    <a href="community.html" class="nav-item">🌱 <span>Add Something Good</span></a>
+    <a href="update.html" class="nav-item">🔔 <span>Updates</span></a>
+    <a href="#" class="nav-item">❤️ <span>Saved</span></a>
+</nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <span>💜</span>
+                <h4>Small actions, better neighbourhoods.</h4>
+                <p>Every report makes a difference.</p>
+            </div>
+            <a href="#" class="nav-item">⚙️ <span>Settings</span></a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">YOUR LOCAL COMMUNITY</p>
+                <h2>Good evening! 👋</h2>
+                <p class="subheading">Let's make your neighbourhood better.</p>
+            </div>
+
+            <div class="topbar-right">
+                <button class="icon-btn" aria-label="Notifications">🔔</button>
+                <div class="profile">
+                    <div class="avatar">T</div>
+                    <div>
+                        <strong>Trisha</strong>
+                        <small>Citizen</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Welcome Banner -->
+        <section class="welcome-banner">
+            <div class="welcome-text">
+                <span class="pill">💜 COMMUNITY FIRST</span>
+                <h1>A better neighbourhood<br>starts with <span>you.</span></h1>
+                <p>Report problems, discover local places and be a part of positive change in your community.</p>
+
+                <div class="welcome-actions">
+                    <button class="primary-btn" id="reportBtn">+ Report an issue</button>
+                    <button class="secondary-btn" id="mapBtn">Explore Digital Twin ↗</button>
+                </div>
+            </div>
+
+            <div class="welcome-art">
+                <div class="art-circle">🏘️</div>
+                <span class="floating-icon">🌳</span>
+                <span class="floating-icon second">💜</span>
+                <span class="floating-icon third">📍</span>
+            </div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats-section">
+            <div class="section-heading">
+                <div>
+                    <h3>Your community at a glance</h3>
+                    <p>See what's happening around you.</p>
+                </div>
+                <span class="live-label">● COMMUNITY OVERVIEW</span>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card lavender">
+                    <div class="stat-icon">📋</div>
+                    <p>Total Reports</p>
+                    <h2 id="totalReports">128</h2>
+                    <small>Community submissions</small>
+                </div>
+
+                <div class="stat-card mint">
+                    <div class="stat-icon">⏳</div>
+                    <p>In Progress</p>
+                    <h2>34</h2>
+                    <small>Being worked on</small>
+                </div>
+
+                <div class="stat-card peach">
+                    <div class="stat-icon">✅</div>
+                    <p>Resolved Issues</p>
+                    <h2>86</h2>
+                    <small>Successfully addressed</small>
+                </div>
+
+                <div class="stat-card pink">
+                    <div class="stat-icon">🌱</div>
+                    <p>Community Places</p>
+                    <h2>42</h2>
+                    <small>Places shared by citizens</small>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Reports -->
+        <section class="reports-section">
+            <div class="section-heading">
+                <div>
+                    <h3>Recent community reports</h3>
+                    <p>Stay updated with local civic issues.</p>
+                </div>
+                <a href="#" class="view-all">View all →</a>
+            </div>
+
+            <div class="reports-grid">
+                <article class="report-card">
+                    <div class="report-image road-image">🛣️</div>
+                    <div class="report-info">
+                        <div class="report-top">
+                            <span class="category">Roads</span>
+                            <span class="status progress">In Progress</span>
+                        </div>
+                        <h4>Damaged road near main junction</h4>
+                        <p>📍 Sant Tukaram Nagar</p>
+                        <small>Reported 2 hours ago</small>
+                    </div>
+                </article>
+
+                <article class="report-card">
+                    <div class="report-image garbage-image">🗑️</div>
+                    <div class="report-info">
+                        <div class="report-top">
+                            <span class="category">Waste</span>
+                            <span class="status resolved">Resolved</span>
+                        </div>
+                        <h4>Garbage accumulation near park</h4>
+                        <p>📍 Pimpri Colony</p>
+                        <small>Reported yesterday</small>
+                    </div>
+                </article>
+
+                <article class="report-card">
+                    <div class="report-image water-image">💧</div>
+                    <div class="report-info">
+                        <div class="report-top">
+                            <span class="category">Water</span>
+                            <span class="status pending">Submitted</span>
+                        </div>
+                        <h4>Water leakage on residential road</h4>
+                        <p>📍 Pimpri Market</p>
+                        <small>Reported 1 day ago</small>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Community Highlight -->
+        <section class="community-banner">
+            <div>
+                <span class="pill">🌿 COMMUNITY SPOTLIGHT</span>
+                <h2>Know a place worth sharing?</h2>
+                <p>Help others discover beautiful parks, local shops and hidden gems in your neighbourhood.</p>
+                <button class="primary-btn" id="addPlaceBtn">+ Share a place</button>
+            </div>
+            <div class="community-art">🌳🌼🏡</div>
+        </section>
+
+        <footer>
+            Made with 💜 for better communities · CivicConnect
+        </footer>
+
+    </main>
+</div>
+<script src="script.js"></script>
+    </body>
+</html>
