@@ -1,0 +1,266 @@
+/* =================================
+   CIVICCONNECT — REPORT PAGE
+   (report.html)
+================================= */
+
+.hidden {
+    display: none;
+}
+
+.back-link-btn {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Confirmation Banner */
+.submission-banner {
+    background-color: #DCE9DF;
+    border: 1px solid #B8D2BE;
+    border-radius: 18px;
+    padding: 22px 26px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.submission-banner.hidden {
+    display: none;
+}
+.submission-details .pill {
+    background-color: var(--forest);
+    color: var(--lime);
+    margin-bottom: 8px;
+}
+
+.submission-details h3 {
+    color: var(--forest);
+    font-size: 1.2rem;
+    margin-bottom: 4px;
+}
+
+.submission-details p {
+    color: #355849;
+    font-size: 0.88rem;
+}
+
+.submission-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Two-Column Layout */
+.page-two-col {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 24px;
+    margin-bottom: 36px;
+    align-items: start;
+}
+
+/* Optional Label Badge */
+.label-badge {
+    background-color: #DDE5C5;
+    color: var(--forest);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-left: 6px;
+    vertical-align: middle;
+}
+
+/* Highlighted Choose File Box */
+.file-highlight-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border: 2px dashed var(--terracotta);
+    background-color: #FDF3EC;
+    border-radius: 14px;
+    padding: 13px 14px;
+    box-shadow: 0 0 0 3px rgba(216, 121, 76, 0.14);
+    transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+.file-highlight-box:hover {
+    border-color: #C16438;
+    box-shadow: 0 0 0 4px rgba(216, 121, 76, 0.22);
+}
+
+.file-highlight-box.has-file {
+    border-style: solid;
+    border-color: var(--forest);
+    background-color: #EAF2EC;
+    box-shadow: 0 0 0 3px rgba(24, 60, 50, 0.12);
+}
+
+.file-hint {
+    font-size: 0.76rem;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Override base.css file input border/padding and highlight Choose File button */
+.form-group .file-highlight-box input[type="file"] {
+    width: 100%;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    padding: 0;
+    font-family: inherit;
+    font-size: 0.85rem;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.form-group .file-highlight-box input[type="file"]::file-selector-button,
+.form-group .file-highlight-box input[type="file"]::-webkit-file-upload-button {
+    background-color: var(--terracotta);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 15px;
+    margin-right: 12px;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(216, 121, 76, 0.35);
+    transition: background-color 0.2s, transform 0.15s;
+}
+
+.form-group .file-highlight-box input[type="file"]::file-selector-button:hover,
+.form-group .file-highlight-box input[type="file"]::-webkit-file-upload-button:hover {
+    background-color: #C16438;
+    transform: translateY(-1px);
+}
+
+.form-group .file-highlight-box input[type="file"]:focus-visible {
+    outline: 2px solid var(--terracotta);
+    outline-offset: 4px;
+    border-radius: 8px;
+}
+
+.report-error {
+    color: #B8422B;
+    font-size: 0.85rem;
+    font-weight: 600;
+    min-height: 18px;
+    margin-bottom: 10px;
+}
+
+.submit-report-btn {
+    min-width: 170px;
+}
+
+/* Right Column Preview Cards */
+.preview-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.preview-card {
+    background-color: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+}
+
+.preview-card h4 {
+    color: var(--forest);
+    font-size: 1rem;
+    margin-bottom: 14px;
+}
+
+.map-preview-box {
+    height: 210px;
+    border-radius: 14px;
+    border: 1px solid #C5D8C9;
+    background-color: #DCE9DF;
+    background-image:
+        linear-gradient(rgba(24, 60, 50, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(24, 60, 50, 0.06) 1px, transparent 1px);
+    background-size: 28px 28px;
+    color: var(--forest);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 16px;
+    font-size: 0.92rem;
+}
+
+.map-preview-content {
+    background-color: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    box-shadow: 0 8px 18px rgba(24, 60, 50, 0.1);
+    max-width: 100%;
+}
+
+.map-preview-pin {
+    font-size: 1.5rem;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.map-preview-sub {
+    display: block;
+    color: var(--muted);
+    font-size: 0.78rem;
+    margin-top: 2px;
+}
+
+.photo-preview-box {
+    height: 200px;
+    border-radius: 14px;
+    border: 2px dashed var(--border);
+    background-color: var(--ivory);
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    text-align: center;
+    padding: 8px;
+    font-size: 0.9rem;
+}
+
+.photo-preview-box.has-preview {
+    padding: 0;
+    border-style: solid;
+    border-color: var(--forest);
+}
+
+.photo-preview-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.preview-placeholder {
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+@media (max-width: 900px) {
+    .topbar,
+    .topbar-right {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .page-two-col {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CivicConnect | Authority Dashboard</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/authority.css">
+    <script src="data.js"></script>
+    <script src="authority.js"></script>
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">🛡️</div>
+            <div>
+                <h2>CivicConnect</h2>
+                <span>Authority Portal · PCMC</span>
+            </div>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="#overviewSection" class="nav-item active" id="navOverview">📊 <span>Overview</span></a>
+            <a href="#workspaceSection" class="nav-item" id="navComplaints">📋 <span>Complaints</span></a>
+            <a href="#workspaceSection" class="nav-item" id="navContributions">🌱 <span>Citizen Contributions</span></a>
+            <a href="map.html" class="nav-item">📍 <span>Digital Twin Map</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <span>🏛️</span>
+                <h4>Synced Live with Citizens</h4>
+                <p>Status updates immediately reflect on citizen feeds and Issue Details.</p>
+            </div>
+            <a href="#" class="nav-item" id="logoutBtn">🚪 <span>Sign Out</span></a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="topbar" id="overviewSection">
+            <div>
+                <p class="eyebrow">PIMPRI-CHINCHWAD MUNICIPAL ZONE</p>
+                <h2>Authority Dashboard</h2>
+                <p class="subheading">Monitor, update, and resolve citizen reports and neighbourhood contributions.</p>
+            </div>
+
+            <div class="topbar-right">
+                <a href="map.html" class="secondary-btn nav-link-btn">Open Map ↗</a>
+                <div class="profile">
+                    <div class="avatar">P</div>
+                    <div>
+                        <strong>PCMC Civic Officer</strong>
+                        <small>Authority</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Summary KPI Cards -->
+        <section class="admin-stats-grid" aria-label="Complaint summary">
+            <div class="admin-stat-card tone-sage">
+                <span class="stat-kicker">Total Complaints</span>
+                <h2 id="statTotal">0</h2>
+                <small>All registered reports</small>
+            </div>
+            <div class="admin-stat-card tone-amber">
+                <span class="stat-kicker">Submitted</span>
+                <h2 id="statSubmitted">0</h2>
+                <small>Awaiting review</small>
+            </div>
+            <div class="admin-stat-card tone-stone">
+                <span class="stat-kicker">In Progress</span>
+                <h2 id="statInProgress">0</h2>
+                <small>Assigned & active</small>
+            </div>
+            <div class="admin-stat-card tone-mint">
+                <span class="stat-kicker">Resolved</span>
+                <h2 id="statResolved">0</h2>
+                <small>Completed issues</small>
+            </div>
+        </section>
+
+        <!-- Category Distribution -->
+        <section class="distribution-card">
+            <div class="section-heading">
+                <div>
+                    <h3>Category-wise complaint distribution</h3>
+                    <p>Volume breakdown across Sant Tukaram Nagar, Pimpri Colony, and nearby wards.</p>
+                </div>
+                <span class="live-label" id="categoryTotalLabel">● 0 REPORTS</span>
+            </div>
+            <div class="category-bars" id="categoryBars"></div>
+        </section>
+
+        <!-- Workspace Tabs -->
+        <section class="workspace-section" id="workspaceSection">
+            <div class="workspace-tabs" role="tablist">
+                <button type="button" class="workspace-tab active" data-tab-btn="complaints" role="tab" aria-selected="true">
+                    📋 Complaints <span class="tab-count" id="tabComplaintsCount">0</span>
+                </button>
+                <button type="button" class="workspace-tab" data-tab-btn="contributions" role="tab" aria-selected="false">
+                    🌱 Citizen Contributions <span class="tab-count" id="tabPlacesCount">0</span>
+                </button>
+            </div>
+
+            <!-- Panel 1: Complaint Management -->
+            <div id="panelComplaints" class="tab-panel">
+                <div class="toolbar-card">
+                    <div class="toolbar-search">
+                        <label for="searchInput">Search by ID or title</label>
+                        <input type="search" id="searchInput" placeholder="e.g., CC-2045 or damaged road">
+                    </div>
+
+                    <div class="toolbar-select">
+                        <label for="filterCategory">Category</label>
+                        <select id="filterCategory">
+                            <option value="All">All categories</option>
+                            <option value="Potholes">Potholes</option>
+                            <option value="Garbage accumulation">Garbage accumulation</option>
+                            <option value="Water leakage">Water leakage</option>
+                            <option value="Damaged roads">Damaged roads</option>
+                            <option value="Drainage problems">Drainage problems</option>
+                            <option value="Broken streetlights">Broken streetlights</option>
+                            <option value="Public infrastructure damage">Public infrastructure damage</option>
+                            <option value="Other civic issues">Other civic issues</option>
+                        </select>
+                    </div>
+
+                    <div class="toolbar-select">
+                        <label for="filterStatus">Status</label>
+                        <select id="filterStatus">
+                            <option value="All">All statuses</option>
+                            <option value="Submitted">Submitted</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Resolved">Resolved</option>
+                        </select>
+                    </div>
+
+                    <div class="toolbar-actions">
+                        <button type="button" class="secondary-btn" id="clearFiltersBtn">Reset</button>
+                    </div>
+                </div>
+
+                <div class="table-card">
+                    <div class="table-meta">
+                        <span id="filteredCountLabel">Showing 0 complaints</span>
+                    </div>
+                    <div class="table-scroll">
+                        <table class="complaints-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Issue</th>
+                                    <th>Category</th>
+                                    <th>Location</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="complaintsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel 2: Citizen Contributions -->
+            <div id="panelContributions" class="tab-panel hidden">
+                <div class="section-heading">
+                    <div>
+                        <h3>Places added via Add Something Good</h3>
+                        <p>Review positive locations contributed by residents across the neighbourhood.</p>
+                    </div>
+                </div>
+                <div class="reports-grid" id="contributionsGrid"></div>
+            </div>
+        </section>
+
+        <footer>
+            CivicConnect Authority Console · Pimpri-Chinchwad
+        </footer>
+    </main>
+</div>
+
+<!-- Review & Update Complaint Modal -->
+<div class="modal-overlay hidden" id="reviewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="review-modal-card">
+        <div class="review-modal-header">
+            <div class="review-modal-id-row">
+                <span class="id-pill" id="modalComplaintId">CC-0000</span>
+                <span class="status pending" id="modalStatusBadge">Submitted</span>
+            </div>
+            <button type="button" class="modal-close-btn" id="closeReviewModal" aria-label="Close modal">&times;</button>
+        </div>
+
+        <h3 class="review-modal-title" id="modalTitle">Issue Title</h3>
+
+        <div class="review-modal-body">
+            <!-- Left: Details, Photo & Description -->
+            <div class="review-details-col">
+                <div class="review-photo-wrap" id="modalPhotoWrap"></div>
+
+                <dl class="meta-list">
+                    <div>
+                        <dt>Category</dt>
+                        <dd id="modalCategory">-</dd>
+                    </div>
+                    <div>
+                        <dt>Location</dt>
+                        <dd id="modalLocation">-</dd>
+                    </div>
+                    <div>
+                        <dt>Submitted</dt>
+                        <dd id="modalDate">-</dd>
+                    </div>
+                    <div>
+                        <dt>Assigned Dept</dt>
+                        <dd id="modalDept">-</dd>
+                    </div>
+                </dl>
+
+                <div class="detail-desc-box">
+                    <h4>Description</h4>
+                    <p id="modalDescription">-</p>
+                </div>
+            </div>
+
+            <!-- Right: Status Update Form & Timeline -->
+            <div class="review-actions-col">
+                <form id="statusUpdateForm" class="status-form-box">
+                    <h4>Update Complaint Status</h4>
+
+                    <div class="form-group">
+                        <label for="updateStatusSelect">New Status</label>
+                        <select id="updateStatusSelect" required>
+                            <option value="Submitted">Submitted</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Resolved">Resolved</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="updateNoteInput">Progress Update Note</label>
+                        <textarea id="updateNoteInput" rows="3" placeholder="e.g., Crew assigned for asphalt repair; expected completion tomorrow."></textarea>
+                    </div>
+
+                    <div class="status-form-btns">
+                        <button type="submit" class="primary-btn">Save Update</button>
+                        <button type="button" class="secondary-btn" id="quickResolveBtn">✓ Mark Resolved</button>
+                        <button type="button" class="ghost-btn" id="cancelReviewBtn">Cancel</button>
+                    </div>
+                </form>
+
+                <div class="modal-timeline-box">
+                    <h4>Activity Timeline</h4>
+                    <ul class="admin-timeline" id="modalTimeline"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Toast Feedback -->
+<div class="admin-toast" id="adminToast" role="status"></div>
+
+<script src="authority.js"></script>
+</body>
+</html>

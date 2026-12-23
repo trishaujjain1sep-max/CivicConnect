@@ -1,7 +1,11 @@
 <!DOCTYPE html>
+<html>
 <head>
-    <title>CivicConnect | Report an Issue</title>
-    <link rel="stylesheet" href="style.css">
+    <title>CivicConnect | Report a Problem</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/report.css">
+    <script src="data.js"></script>
+    <script src="auth-guard.js"></script>
 </head>
 <body>
 
@@ -19,11 +23,12 @@
 
         <nav class="nav-menu">
             <a href="index.html" class="nav-item">🏠 <span>Home</span></a>
-            <a href="map.html" class="nav-item">📍 <span>Digital Twin</span></a>
-            <a href="problem.html" class="nav-item active">📝 <span>Report an Issue</span></a>
+            <a href="problem.html" class="nav-item active">📝 <span>Report a Problem</span></a>
             <a href="community.html" class="nav-item">🌱 <span>Add Something Good</span></a>
+            <a href="map.html" class="nav-item">📍 <span>Digital Twin Map</span></a>
             <a href="update.html" class="nav-item">🔔 <span>Updates</span></a>
-            <a href="#" class="nav-item">❤️ <span>Saved</span></a>
+            <a href="saved.html" class="nav-item">❤️ <span>Saved</span></a>
+            <a href="profile.html" class="nav-item">👤 <span>Profile</span></a>
         </nav>
 
         <div class="sidebar-bottom">
@@ -32,7 +37,7 @@
                 <h4>Small actions, better neighbourhoods.</h4>
                 <p>Every report makes a difference.</p>
             </div>
-            <a href="#" class="nav-item">⚙️ <span>Settings</span></a>
+            <a href="#" class="nav-item" id="logoutBtn">🚪 <span>Sign Out</span></a>
         </div>
     </aside>
 
@@ -42,60 +47,100 @@
             <div>
                 <p class="eyebrow">CIVIC REPORTING</p>
                 <h2>🚧 Report a Civic Issue</h2>
-                <p class="subheading">Help your local authorities spot and fix neighbourhood problems faster.</p>
+                <p class="subheading">Report problems in Sant Tukaram Nagar, Pimpri Colony, and surrounding wards.</p>
             </div>
+
             <div class="topbar-right">
-                <a href="index.html" class="secondary-btn" style="text-decoration:none;">← Back to Home</a>
+                <a href="index.html" class="secondary-btn back-link-btn">← Back to Home</a>
+                <div class="profile">
+                    <div class="avatar">T</div>
+                    <div>
+                        <strong>Trisha</strong>
+                        <small>Citizen</small>
+                    </div>
+                </div>
             </div>
         </header>
 
+        <!-- Submission Confirmation Banner (shown after submit) -->
+        <section class="submission-banner hidden" id="submissionSuccess" role="status">
+            <div class="submission-details">
+                <span class="pill">✅ COMPLAINT REGISTERED</span>
+                <h3>Report submitted successfully!</h3>
+                <p>
+                    Complaint ID: <strong id="complaintIdOut">CC-0000</strong> ·
+                    Assigned to: <strong id="complaintDeptOut">PCMC Civic Works Department</strong> ·
+                    Submitted on: <span id="complaintDateOut">-</span>
+                </p>
+            </div>
+            <div class="submission-actions">
+                <a href="issue.html" class="primary-btn back-link-btn" id="viewIssueLink">View Issue Details →</a>
+                <a href="update.html" class="secondary-btn back-link-btn">Go to Updates</a>
+            </div>
+        </section>
+
+        <!-- Two-Column Prototype Layout -->
         <section class="page-two-col">
             <!-- Left: Report Form -->
             <div class="form-card">
-                <form id="issueReportForm">
+                <form id="issueReportForm" novalidate>
+                    <div class="form-group">
+                        <label for="issueTitle">Issue Title</label>
+                        <input type="text" id="issueTitle" placeholder="e.g., Large pothole near main junction" required>
+                    </div>
+
                     <div class="form-group">
                         <label for="issueCategory">Issue Category</label>
                         <select id="issueCategory" required>
-                            <option value="Pothole">Pothole</option>
-                            <option value="Road Damage">Road Damage</option>
-                            <option value="Broken Streetlight">Broken Streetlight</option>
-                            <option value="Garbage Overflow">Garbage Overflow</option>
-                            <option value="Water Leakage">Water Leakage</option>
+                            <option value="Potholes">Potholes</option>
+                            <option value="Garbage accumulation">Garbage accumulation</option>
+                            <option value="Water leakage">Water leakage</option>
+                            <option value="Damaged roads">Damaged roads</option>
+                            <option value="Drainage problems">Drainage problems</option>
+                            <option value="Broken streetlights">Broken streetlights</option>
+                            <option value="Public infrastructure damage">Public infrastructure damage</option>
+                            <option value="Other civic issues">Other civic issues</option>
                         </select>
                     </div>
 
                     <div class="form-group">
-                        <label for="issueLocation">Location</label>
-                        <input type="text" id="issueLocation" placeholder="Enter issue location (e.g., Sant Tukaram Nagar)" required>
+                        <label for="issueLocation">Location / Address</label>
+                        <input type="text" id="issueLocation" placeholder="e.g., Sant Tukaram Nagar, Pimpri Colony" required>
                     </div>
 
                     <div class="form-group">
                         <label for="issueDescription">Description</label>
-                        <textarea id="issueDescription" rows="5" placeholder="Describe the issue..." required></textarea>
+                        <textarea id="issueDescription" rows="5" placeholder="Describe the issue clearly so authorities can locate and fix it..." required></textarea>
                     </div>
 
+                    <!-- Highlighted Choose File Section -->
                     <div class="form-group">
-                        <label for="issuePhoto">Upload Photo</label>
-                        <input type="file" id="issuePhoto" accept="image/*">
+                        <label for="issuePhoto">Upload Photo <span class="label-badge">Optional</span></label>
+                        <div class="file-highlight-box" id="issueFileBox">
+                            <input type="file" id="issuePhoto" accept="image/*">
+                            <small class="file-hint" id="issuePhotoHint">JPG or PNG — preview appears in Photo Preview on the right</small>
+                        </div>
                     </div>
 
-                    <button type="submit" class="primary-btn">Submit Report</button>
+                    <p class="report-error" id="reportError"></p>
+
+                    <button type="submit" class="primary-btn submit-report-btn">Submit Report</button>
                 </form>
             </div>
 
-            <!-- Right: Map & Photo Preview -->
+            <!-- Right: Location & Photo Preview -->
             <div class="preview-stack">
                 <div class="preview-card">
                     <h4>📍 Selected Location</h4>
                     <div class="map-preview-box" id="mapPreviewBox">
-                        <span>Map Preview</span>
+                        <span class="preview-placeholder">Map Preview — enter a location to pin it</span>
                     </div>
                 </div>
 
                 <div class="preview-card">
                     <h4>📷 Photo Preview</h4>
                     <div class="photo-preview-box" id="photoPreviewBox">
-                        <span>Image will appear here</span>
+                        <span class="preview-placeholder">Image will appear here</span>
                     </div>
                 </div>
             </div>
@@ -107,6 +152,6 @@
     </main>
 </div>
 
-<script src="script.js"></script>
+<script src="report.js"></script>
 </body>
 </html>

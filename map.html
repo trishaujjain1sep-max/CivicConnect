@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CivicConnect | Digital Twin Map</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/map.css">
+    <script src="data.js"></script>
+    <script src="map.js"></script>
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">🏡</div>
+            <div>
+                <h2>CivicConnect</h2>
+                <span>Your community, connected.</span>
+            </div>
+        </div>
+
+        <nav class="nav-menu" id="sidebarNav">
+            <a href="index.html" class="nav-item">🏠 <span>Home</span></a>
+            <a href="problem.html" class="nav-item">📝 <span>Report a Problem</span></a>
+            <a href="community.html" class="nav-item">🌱 <span>Add Something Good</span></a>
+            <a href="map.html" class="nav-item active">📍 <span>Digital Twin Map</span></a>
+            <a href="update.html" class="nav-item">🔔 <span>Updates</span></a>
+            <a href="saved.html" class="nav-item">❤️ <span>Saved</span></a>
+            <a href="profile.html" class="nav-item">👤 <span>Profile</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <span>💜</span>
+                <h4>Small actions, better neighbourhoods.</h4>
+                <p>Click any marker to inspect details or bookmark it.</p>
+            </div>
+            <a href="#" class="nav-item" id="logoutBtn">🚪 <span>Sign Out</span></a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">SANT TUKARAM NAGAR · PIMPRI COLONY, PCMC</p>
+                <h2>🗺️ Digital Twin Map</h2>
+                <p class="subheading">Explore reported civic issues and community places across your neighbourhood.</p>
+            </div>
+
+            <div class="topbar-right">
+                <div class="profile">
+                    <div class="avatar">T</div>
+                    <div>
+                        <strong>Trisha</strong>
+                        <small>Citizen</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Compact Filter Bar -->
+        <section class="map-filter-bar" aria-label="Map filters">
+            <div class="filter-field">
+                <label for="filterType">Show</label>
+                <select id="filterType">
+                    <option value="all">Issues &amp; Places</option>
+                    <option value="complaint">Civic Issues Only</option>
+                    <option value="place">Community Places Only</option>
+                </select>
+            </div>
+
+            <div class="filter-field">
+                <label for="filterCategory">Category</label>
+                <select id="filterCategory">
+                    <option value="All">All categories</option>
+                    <optgroup label="Civic Issues">
+                        <option value="Potholes">Potholes</option>
+                        <option value="Damaged roads">Damaged roads</option>
+                        <option value="Garbage accumulation">Garbage accumulation</option>
+                        <option value="Water leakage">Water leakage</option>
+                        <option value="Drainage problems">Drainage problems</option>
+                        <option value="Broken streetlights">Broken streetlights</option>
+                        <option value="Public infrastructure damage">Public infrastructure damage</option>
+                        <option value="Other civic issues">Other civic issues</option>
+                    </optgroup>
+                    <optgroup label="Community Places">
+                        <option value="Parks and gardens">Parks and gardens</option>
+                        <option value="Local shops">Local shops</option>
+                        <option value="Restaurants and cafés">Restaurants and cafés</option>
+                        <option value="Community centres">Community centres</option>
+                        <option value="Public facilities">Public facilities</option>
+                        <option value="Interesting neighbourhood locations">Interesting neighbourhood locations</option>
+                        <option value="Community events and activities">Community events and activities</option>
+                    </optgroup>
+                </select>
+            </div>
+
+            <div class="filter-field">
+                <label for="filterStatus">Issue Status</label>
+                <select id="filterStatus">
+                    <option value="All">All statuses</option>
+                    <option value="Submitted">Submitted</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Resolved">Resolved</option>
+                </select>
+            </div>
+
+            <div class="filter-count" id="visibleCountLabel">0 markers shown</div>
+        </section>
+
+        <!-- Interactive Digital Twin Canvas -->
+        <section class="twin-map-wrapper">
+            <div class="twin-map" id="twinMap" aria-label="Interactive Digital Twin Map of Sant Tukaram Nagar and Pimpri Colony">
+
+                <!-- Pan & Zoom Stage -->
+                <div class="map-stage" id="mapStage">
+                    <!-- Stylized Neighbourhood Base Layer (PCMC) -->
+                    <svg class="map-base-svg" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                        <!-- Green zones / parks -->
+                        <rect x="650" y="95" width="210" height="145" rx="28" fill="#C9DFCE" />
+                        <rect x="115" y="340" width="185" height="130" rx="26" fill="#CBE1D0" />
+                        <ellipse cx="470" cy="120" rx="95" ry="48" fill="#D1E5D6" />
+
+                        <!-- City blocks -->
+                        <rect x="60" y="55" width="160" height="100" rx="14" fill="#E8ECE0" />
+                        <rect x="260" y="210" width="175" height="95" rx="14" fill="#EAECE2" />
+                        <rect x="520" y="265" width="195" height="115" rx="14" fill="#E8ECE0" />
+                        <rect x="755" y="295" width="175" height="125" rx="14" fill="#EAECE2" />
+                        <rect x="330" y="385" width="160" height="105" rx="14" fill="#E8ECE0" />
+
+                        <!-- Primary arterial roads -->
+                        <path d="M 0 185 Q 290 175, 510 215 T 1000 180" fill="none" stroke="#FFFEFA" stroke-width="24" />
+                        <path d="M 0 185 Q 290 175, 510 215 T 1000 180" fill="none" stroke="#D5D2C6" stroke-width="2" stroke-dasharray="10 10" />
+
+                        <path d="M 235 0 L 255 245 Q 260 365, 290 560" fill="none" stroke="#FFFEFA" stroke-width="18" />
+                        <path d="M 595 0 Q 570 190, 520 340 L 505 560" fill="none" stroke="#FFFEFA" stroke-width="16" />
+                        <path d="M 730 0 L 745 560" fill="none" stroke="#FFFEFA" stroke-width="12" />
+                        <path d="M 0 360 Q 320 330, 620 390 T 1000 355" fill="none" stroke="#FFFEFA" stroke-width="14" />
+
+                        <!-- Secondary lanes -->
+                        <path d="M 80 185 L 95 360" fill="none" stroke="#F4F0E7" stroke-width="8" />
+                        <path d="M 415 190 L 420 500" fill="none" stroke="#F4F0E7" stroke-width="8" />
+                        <path d="M 620 250 L 950 245" fill="none" stroke="#F4F0E7" stroke-width="8" />
+
+                        <!-- Pune Metro Corridor -->
+                        <path d="M 0 155 Q 360 140, 630 165 T 1000 135" fill="none" stroke="#285447" stroke-width="4" stroke-dasharray="8 6" opacity="0.45" />
+                        <circle cx="315" cy="148" r="6" fill="#183C32" opacity="0.6" />
+                        <circle cx="675" cy="162" r="6" fill="#183C32" opacity="0.6" />
+
+                        <!-- Subtle Neighbourhood Labels -->
+                        <text x="125" y="102" class="map-zone-label">SANT TUKARAM NAGAR</text>
+                        <text x="695" y="170" class="map-zone-label">GREEN GARDEN ZONE</text>
+                        <text x="535" y="325" class="map-zone-label">PIMPRI MARKET</text>
+                        <text x="772" y="355" class="map-zone-label">PIMPRI COLONY</text>
+                        <text x="352" y="445" class="map-zone-label">CIVIC SECTOR 4</text>
+                        <text x="148" y="410" class="map-zone-label">COMMUNITY BLOCK</text>
+                        <text x="330" y="138" class="map-road-label">Metro Corridor</text>
+                        <text x="415" y="210" class="map-road-label">Old Mumbai–Pune Hwy</text>
+                    </svg>
+
+                    <!-- Dynamic Marker Pins Layer -->
+                    <div class="pins-layer" id="pinsLayer"></div>
+                </div>
+
+                <!-- Today's Summary (Top-Left) -->
+                <div class="map-floating-card summary-card">
+                    <h4>Today's Summary</h4>
+                    <ul>
+                        <li><span>🚧</span> <strong id="summaryActive">0</strong> Active Issues</li>
+                        <li><span>✅</span> <strong id="summaryResolved">0</strong> Resolved</li>
+                        <li><span>🌳</span> <strong id="summaryPlaces">0</strong> Community Places</li>
+                    </ul>
+                </div>
+
+                <!-- Zoom & Navigation Controls (Top-Right) -->
+                <div class="map-zoom-controls" aria-label="Map zoom controls">
+                    <button type="button" class="zoom-btn" id="zoomInBtn" title="Zoom in" aria-label="Zoom in">+</button>
+                    <button type="button" class="zoom-btn" id="zoomOutBtn" title="Zoom out" aria-label="Zoom out">−</button>
+                    <button type="button" class="zoom-btn reset" id="zoomResetBtn" title="Reset view" aria-label="Reset map view">⌖</button>
+                    <span class="zoom-level" id="zoomLevelLabel">100%</span>
+                </div>
+
+                <!-- Empty Filter Notice -->
+                <div class="empty-map-note hidden" id="emptyMapNote">
+                    No markers match your current filter. Click <strong>All Issues</strong> to show everything.
+                </div>
+
+                <!-- Marker Detail Popup (Bottom-Left) -->
+                <article class="map-popup hidden" id="mapPopup" aria-live="polite">
+                    <div class="map-popup-header">
+                        <div class="popup-badges" id="popupBadgeRow"></div>
+                        <button type="button" class="close-popup" id="popupCloseBtn" aria-label="Close marker details">&times;</button>
+                    </div>
+                    <div class="popup-photo-wrap hidden" id="popupPhotoWrap"></div>
+                    <h4 id="popupTitle">Marker Title</h4>
+                    <p class="popup-desc" id="popupDesc">Description</p>
+                    <p class="popup-meta" id="popupMeta">📍 Location</p>
+                    <div class="popup-footer">
+                        <a href="issue.html" class="view-all" id="popupDetailsLink">View Details →</a>
+                        <button type="button" class="save-chip" id="popupSaveBtn">🤍 Save</button>
+                    </div>
+                </article>
+
+                <!-- Interactive Legend (Bottom-Right) -->
+                <div class="map-floating-card legend-card">
+                    <h4>Legend <small>(click to filter)</small></h4>
+                    <div class="legend-list" id="legendList">
+                        <button type="button" class="legend-item" data-legend-type="roads">
+                            <span class="legend-dot dot-road"></span> 🚧 Roads &amp; Potholes
+                        </button>
+                        <button type="button" class="legend-item" data-legend-type="waste">
+                            <span class="legend-dot dot-waste"></span> 🗑️ Waste &amp; Garbage
+                        </button>
+                        <button type="button" class="legend-item" data-legend-type="water">
+                            <span class="legend-dot dot-water"></span> 💧 Water &amp; Drainage
+                        </button>
+                        <button type="button" class="legend-item" data-legend-type="light">
+                            <span class="legend-dot dot-light"></span> 💡 Streetlights
+                        </button>
+                        <button type="button" class="legend-item" data-legend-type="infra">
+                            <span class="legend-dot dot-infra"></span> 🏗️ Infrastructure &amp; Other
+                        </button>
+                        <button type="button" class="legend-item" data-legend-type="place">
+                            <span class="legend-dot dot-place"></span> 🌳 Community Place
+                        </button>
+                    </div>
+                    <div class="status-legend-row">
+                        <span><i class="status-key key-submitted"></i> Submitted</span>
+                        <span><i class="status-key key-progress"></i> In Progress</span>
+                        <span><i class="status-key key-resolved"></i> Resolved</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <p class="map-tip">Tip: Drag to pan when zoomed in, or use the Legend and dropdowns to filter issues and community spots.</p>
+
+        <footer>
+            Made with 💜 for better communities · CivicConnect
+        </footer>
+    </main>
+</div>
+
+<script src="map.js"></script>
+</body>
+</html>
